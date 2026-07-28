@@ -1,0 +1,52 @@
+name: assessment
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.10", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - run: pip install pytest
+      - name: Run test suite
+        run: python -m pytest tests -q
+
+  assess:
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Regenerate assessment artifacts
+        run: python run.py
+      - name: Fail if published outputs are stale
+        run: |
+          if ! git diff --quiet -- docs/index.html results.json READINESS_BRIEF.md; then
+            echo "::error::Assessment outputs are stale. Run 'python run.py' and commit the result."
+            git diff --stat -- docs/index.html results.json READINESS_BRIEF.md
+            exit 1
+          fi
+
+      # A prohibited practice reaching production is a governance failure, not a
+      # dashboard row. The pipeline says so out loud.
+      - name: Alert on prohibited practices in the estate
+        run: |
+          count=$(python -c "import json;print(sum(1 for s in json.load(open('results.json'))['systems'] if s['tier']=='prohibited'))")
+          if [ "$count" -gt 0 ]; then
+            echo "::warning::$count system(s) classified as a prohibited practice under EU AI Act Art. 5"
+          fi

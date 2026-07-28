@@ -1,0 +1,116 @@
+<title>AI Governance Control Plane</title>
+<style>
+:root{--bg:#fbfbfa;--fg:#1a1a19;--muted:#6b6b68;--line:#e4e4e1;--card:#fff;
+--accent:#1f6feb;--accent-soft:rgba(31,111,235,.12);
+--red:#c0392b;--amber:#b4551d;--green:#1d7a4d;--slate:#5a6b7a}
+@media (prefers-color-scheme:dark){:root{--bg:#151513;--fg:#eeeeec;--muted:#a1a19d;
+--line:#2c2c29;--card:#1d1d1b;--accent:#61a0ff;--accent-soft:rgba(97,160,255,.15);
+--red:#e8705f;--amber:#e08b52;--green:#5cc38d;--slate:#93a6b5}}
+:root[data-theme=dark]{--bg:#151513;--fg:#eeeeec;--muted:#a1a19d;--line:#2c2c29;--card:#1d1d1b;
+--accent:#61a0ff;--accent-soft:rgba(97,160,255,.15);--red:#e8705f;--amber:#e08b52;
+--green:#5cc38d;--slate:#93a6b5}
+:root[data-theme=light]{--bg:#fbfbfa;--fg:#1a1a19;--muted:#6b6b68;--line:#e4e4e1;--card:#fff;
+--accent:#1f6feb;--accent-soft:rgba(31,111,235,.12);--red:#c0392b;--amber:#b4551d;
+--green:#1d7a4d;--slate:#5a6b7a}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:16px/1.6 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+margin:0;padding:2.5rem 1.25rem 4rem}
+.wrap{max-width:940px;margin:0 auto}
+h1{font-size:1.75rem;line-height:1.25;margin:0 0 .4rem;letter-spacing:-.02em}
+h2{font-size:1.15rem;margin:2.75rem 0 .5rem;letter-spacing:-.01em}
+.sub{color:var(--muted);margin:0 0 1.75rem;font-size:.95rem}
+.note{color:var(--muted);font-size:.88rem;margin:.4rem 0 1rem}
+.alert{background:var(--card);border:1px solid var(--red);border-left:4px solid var(--red);
+border-radius:8px;padding:.9rem 1.1rem;margin:1rem 0}
+.alert .h{font-weight:660;color:var(--red);margin-bottom:.2rem}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:.9rem;margin:1.25rem 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:1rem 1.1rem}
+.card .label{font-size:.74rem;text-transform:uppercase;letter-spacing:.07em;color:var(--muted)}
+.card .value{font-size:1.7rem;font-weight:640;letter-spacing:-.02em;margin-top:.25rem}
+.card .foot{font-size:.8rem;color:var(--muted);margin-top:.15rem}
+.bar-track{height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin-top:.5rem}
+.bar-fill{height:100%;border-radius:4px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.89rem;min-width:600px}
+th,td{padding:.55rem .7rem;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-size:.73rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:600}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+.pill{display:inline-block;padding:.1rem .5rem;border-radius:20px;font-size:.74rem;
+font-weight:600;white-space:nowrap;border:1px solid currentColor}
+.t-prohibited{color:var(--red)}.t-high{color:var(--amber)}.t-limited{color:var(--accent)}
+.t-minimal{color:var(--green)}.t-out_of_scope{color:var(--slate)}
+.b-critical{color:var(--red)}.b-high{color:var(--amber)}.b-moderate{color:var(--accent)}
+.b-low{color:var(--green)}
+.flag{font-size:.82rem;color:var(--amber);display:block;margin-top:.25rem}
+.chart{width:100%;height:auto;display:block}
+.grid{stroke:var(--line);stroke-width:1}
+.axis{font-size:11px;fill:var(--muted)}
+.axis-title{font-size:10px;fill:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.zone{fill:var(--accent-soft)}
+footer{margin-top:3rem;padding-top:1.25rem;border-top:1px solid var(--line);color:var(--muted);font-size:.85rem}
+a{color:var(--accent)}
+</style>
+<div class="wrap">
+<h1>AI governance readiness</h1>
+<p class="sub">Northwind Ledger, Inc. — B2B SaaS payments platform &middot; 10 registered AI systems
+&middot; 22-control unified set &middot; assessed 2026-07-15</p>
+
+<div class="alert"><div class="h">Prohibited practice — Employee Sentiment Analytics</div>Art. 5(1)(f) prohibits AI used to infer emotions of natural persons in the workplace, except for medical or safety reasons.</div><div class="alert" style="border-color:var(--amber)"><div class="h" style="color:var(--amber)">Governance blind spot — Transaction Fraud Detection</div>Minimal under the AI Act, critical operational risk (20). acts fully autonomously; embedded in the product; processes customer pii, financial; no human oversight in the loop; decisions affect individuals directly; autonomous, unsupervised, and externally reachable.</div><div class="alert" style="border-color:var(--amber)"><div class="h" style="color:var(--amber)">Governance blind spot — Autonomous Reconciliation Agent</div>Out of scope under the AI Act, high operational risk (15). acts fully autonomously; processes financial; no human oversight in the loop.</div>
+
+<div class="cards">
+  <div class="card"><div class="label">Registered systems</div>
+    <div class="value">10</div>
+    <div class="foot">3 high-risk &middot; 1 prohibited</div></div>
+  <div class="card"><div class="label">Open control gaps</div>
+    <div class="value">19</div>
+    <div class="foot">of 22 in scope</div></div>
+  <div class="card"><div class="label">Governance blind spots</div>
+    <div class="value" style="color:var(--amber)">2</div>
+    <div class="foot">low regulatory tier, high operational risk</div></div>
+  <div class="card"><div class="label">Plan length</div>
+    <div class="value">6</div>
+    <div class="foot">controls that move every framework</div></div>
+</div>
+
+<h2>Framework readiness</h2>
+<p class="note">Weighted by obligations discharged, not controls counted. A control mapping to
+nine Act articles is not equal progress to one mapping to a single criterion.</p>
+<div class="cards"><div class="card"><div class="label">NIST AI RMF</div><div class="value" style="color:var(--red)">31%</div><div class="bar-track"><div class="bar-fill" style="width:31%;background:var(--red)"></div></div><div class="foot">3 implemented &middot; 9 partial &middot; 10 open</div></div><div class="card"><div class="label">ISO42001</div><div class="value" style="color:var(--red)">34%</div><div class="bar-track"><div class="bar-fill" style="width:34%;background:var(--red)"></div></div><div class="foot">3 implemented &middot; 9 partial &middot; 10 open</div></div><div class="card"><div class="label">SOC2</div><div class="value" style="color:var(--red)">34%</div><div class="bar-track"><div class="bar-fill" style="width:34%;background:var(--red)"></div></div><div class="foot">3 implemented &middot; 9 partial &middot; 10 open</div></div><div class="card"><div class="label">EU AI ACT</div><div class="value" style="color:var(--red)">36%</div><div class="bar-track"><div class="bar-fill" style="width:36%;background:var(--red)"></div></div><div class="foot">3 implemented &middot; 9 partial &middot; 10 open</div></div></div>
+
+<h2>Regulatory tier is not operational risk</h2>
+<p class="note">Each system scored twice, independently. The shaded quadrant is the one that
+does not appear in any AI Act gap analysis and is where an incident is most likely to start.</p>
+<div class="card"><svg viewBox="0 0 680 380" class="chart" role="img" aria-label="AI systems plotted by regulatory tier against operational risk score"><rect x="409" y="191" width="247" height="137" class="zone" rx="4"/><line x1="108" y1="54.4" x2="656" y2="54.4" class="grid"/><text x="98" y="58.4" class="axis" text-anchor="end">Prohibited</text><line x1="108" y1="115.2" x2="656" y2="115.2" class="grid"/><text x="98" y="119.2" class="axis" text-anchor="end">High-risk</text><line x1="108" y1="176.0" x2="656" y2="176.0" class="grid"/><text x="98" y="180.0" class="axis" text-anchor="end">Limited</text><line x1="108" y1="236.8" x2="656" y2="236.8" class="grid"/><text x="98" y="240.8" class="axis" text-anchor="end">Minimal</text><line x1="108" y1="297.6" x2="656" y2="297.6" class="grid"/><text x="98" y="301.6" class="axis" text-anchor="end">Out of scope</text><text x="108.0" y="348" class="axis" text-anchor="middle">0</text><text x="245.0" y="348" class="axis" text-anchor="middle">6</text><text x="382.0" y="348" class="axis" text-anchor="middle">12</text><text x="519.0" y="348" class="axis" text-anchor="middle">17</text><text x="656.0" y="348" class="axis" text-anchor="middle">23</text><circle cx="393.9" cy="115.2" r="5.5" fill="var(--amber)"/><text x="403.9" y="119.2" class="axis">Underwriting Risk Sc…</text><circle cx="346.3" cy="115.2" r="5.5" fill="var(--accent)"/><text x="356.3" y="119.2" class="axis">Candidate Screening …</text><circle cx="346.3" cy="176.0" r="5.5" fill="var(--accent)"/><text x="356.3" y="180.0" class="axis">Customer Support Cop…</text><circle cx="584.5" cy="236.8" r="5.5" fill="var(--red)"/><text x="594.5" y="240.8" class="axis">Transaction Fraud De…</text><circle cx="274.8" cy="297.6" r="5.5" fill="var(--green)"/><text x="284.8" y="301.6" class="axis">Engineering Code Ass…</text><circle cx="227.1" cy="176.0" r="5.5" fill="var(--green)"/><text x="237.1" y="180.0" class="axis">Marketing Content Ge…</text><circle cx="322.4" cy="54.4" r="5.5" fill="var(--accent)"/><text x="332.4" y="58.4" class="axis">Employee Sentiment A…</text><circle cx="465.4" cy="297.6" r="5.5" fill="var(--amber)"/><text x="475.4" y="301.6" class="axis">Autonomous Reconcili…</text><circle cx="465.4" cy="115.2" r="5.5" fill="var(--amber)"/><text x="475.4" y="119.2" class="axis">Identity Verificatio…</text><circle cx="227.1" cy="297.6" r="5.5" fill="var(--green)"/><text x="237.1" y="301.6" class="axis">Internal Knowledge S…</text><text x="382" y="372" class="axis-title" text-anchor="middle">Operational risk score &rarr;</text><text x="535" y="212" class="axis-title" text-anchor="middle" style="fill:var(--accent)">blind spot: low burden, high risk</text></svg></div>
+
+<h2>System register</h2>
+<div class="card scroll"><table>
+<thead><tr><th>System</th><th>Regulatory tier</th><th>Operational risk</th><th>Basis</th></tr></thead>
+<tbody><tr><td><strong>Employee Sentiment Analytics</strong><br><span style="color:var(--muted);font-size:.83rem">Chief People Officer</span></td><td><span class="pill t-prohibited">Prohibited</span></td><td><span class="pill b-moderate">Moderate (9)</span></td><td>Art. 5(1)(f) prohibits AI used to infer emotions of natural persons in the workplace, except for medical or safety reasons.<span class="flag">PROHIBITED PRACTICE — requires an immediate decision, not a remediation plan.</span></td></tr><tr><td><strong>Identity Verification Biometrics</strong><br><span style="color:var(--muted);font-size:.83rem">Head of Compliance</span></td><td><span class="pill t-high">High-risk</span></td><td><span class="pill b-high">High (15)</span></td><td>Annex III(1)(a): remote biometric identification systems, excluding verification whose sole purpose is confirming a person is who they claim.</td></tr><tr><td><strong>Underwriting Risk Scorer</strong><br><span style="color:var(--muted);font-size:.83rem">VP Credit Risk</span></td><td><span class="pill t-high">High-risk</span></td><td><span class="pill b-high">High (12)</span></td><td>Annex III(5)(b): AI intended to evaluate creditworthiness or establish a credit score for natural persons.</td></tr><tr><td><strong>Candidate Screening Assistant</strong><br><span style="color:var(--muted);font-size:.83rem">Director of Talent</span></td><td><span class="pill t-high">High-risk</span></td><td><span class="pill b-moderate">Moderate (10)</span></td><td>Annex III(4)(a): AI intended for recruitment or selection, in particular to filter applications and evaluate candidates.</td></tr><tr><td><strong>Customer Support Copilot</strong><br><span style="color:var(--muted);font-size:.83rem">VP Customer Experience</span></td><td><span class="pill t-limited">Limited</span></td><td><span class="pill b-moderate">Moderate (10)</span></td><td>Art. 50(1): systems intended to interact directly with natural persons must disclose that the person is interacting with an AI system.</td></tr><tr><td><strong>Marketing Content Generator</strong><br><span style="color:var(--muted);font-size:.83rem">Director of Demand Gen</span></td><td><span class="pill t-limited">Limited</span></td><td><span class="pill b-low">Low (5)</span></td><td>Art. 50(2): providers of systems generating synthetic content must mark output as artificially generated in a machine-readable format.</td></tr><tr><td><strong>Transaction Fraud Detection</strong><br><span style="color:var(--muted);font-size:.83rem">Head of Fraud</span></td><td><span class="pill t-minimal">Minimal</span></td><td><span class="pill b-critical">Critical (20)</span></td><td>Annex III(5)(b) expressly excludes AI systems used to detect financial fraud from the creditworthiness high-risk category. Not high-risk under the Act — but see the operational risk score, which is independent.<span class="flag">Regulatory tier is low but operational risk is critical — this system will not appear in an AI Act gap analysis and still warrants controls.</span><span class="flag">Fully autonomous with no declared human oversight.</span></td></tr><tr><td><strong>Autonomous Reconciliation Agent</strong><br><span style="color:var(--muted);font-size:.83rem">Controller</span></td><td><span class="pill t-out_of_scope">Out of scope</span></td><td><span class="pill b-high">High (15)</span></td><td>No EU market placement declared for this system; EU AI Act obligations do not attach. Operational risk is assessed independently.<span class="flag">Regulatory tier is low but operational risk is high — this system will not appear in an AI Act gap analysis and still warrants controls.</span><span class="flag">Fully autonomous with no declared human oversight.</span></td></tr><tr><td><strong>Engineering Code Assistant</strong><br><span style="color:var(--muted);font-size:.83rem">VP Engineering</span></td><td><span class="pill t-out_of_scope">Out of scope</span></td><td><span class="pill b-low">Low (7)</span></td><td>No EU market placement declared for this system; EU AI Act obligations do not attach. Operational risk is assessed independently.</td></tr><tr><td><strong>Internal Knowledge Search</strong><br><span style="color:var(--muted);font-size:.83rem">Director of IT</span></td><td><span class="pill t-out_of_scope">Out of scope</span></td><td><span class="pill b-low">Low (5)</span></td><td>No EU market placement declared for this system; EU AI Act obligations do not attach. Operational risk is assessed independently.</td></tr></tbody></table></div>
+
+<h2>Sequenced plan</h2>
+<p class="note">Ranked by obligations closed across all four frameworks, weighted for breadth
+and for whether a high-risk system depends on the control. Not the full gap list &mdash; the
+subset that moves every framework at once.</p>
+<div class="card scroll"><table>
+<thead><tr><th class="num">#</th><th>Control</th><th>Owner</th>
+<th class="num">Frameworks</th><th class="num">Obligations closed</th></tr></thead>
+<tbody><tr><td class="num">1</td><td><strong>AI risk management process across the lifecycle</strong><br><span style="color:var(--muted);font-size:.83rem">No lifecycle risk process, no documented residual risk acceptance for any AI system.</span></td><td>Director of Risk</td><td class="num">4</td><td class="num">11</td></tr><tr><td class="num">2</td><td><strong>AI system impact assessment on individuals and groups</strong><br><span style="color:var(--muted);font-size:.83rem">No impact assessment has been performed for any system, including the two Annex III high-risk systems.</span></td><td>Privacy Counsel</td><td class="num">4</td><td class="num">11</td></tr><tr><td class="num">3</td><td><strong>Post-market monitoring and serious incident reporting</strong><br><span style="color:var(--muted);font-size:.83rem">No drift monitoring and no serious-incident reporting path to authorities.</span></td><td>VP Engineering</td><td class="num">4</td><td class="num">11</td></tr><tr><td class="num">4</td><td><strong>AI governance body with named accountability</strong><br><span style="color:var(--muted);font-size:.83rem">No decision rights, no escalation path, no quorum. Every AI risk decision currently defaults to the individual system owner.</span></td><td>CISO</td><td class="num">4</td><td class="num">9</td></tr><tr><td class="num">5</td><td><strong>Transparency disclosure to affected persons</strong><br><span style="color:var(--muted);font-size:.83rem">The customer support assistant does not disclose that it is an AI system. Art. 50 obligation, live now.</span></td><td>VP Customer Experience</td><td class="num">4</td><td class="num">9</td></tr><tr><td class="num">6</td><td><strong>Internal audit of the AI management system</strong><br><span style="color:var(--muted);font-size:.83rem">No audit programme covering the AI management system. Required for ISO 42001 certification.</span></td><td>Director of Risk</td><td class="num">4</td><td class="num">9</td></tr></tbody></table></div>
+
+<h2>Projected readiness</h2>
+<div class="card scroll"><table>
+<thead><tr><th>Framework</th><th class="num">Now</th><th class="num">After plan</th>
+<th class="num">Change</th></tr></thead>
+<tbody><tr><td>Regulation (EU) 2024/1689 — Artificial Intelligence Act</td><td class="num">36%</td><td class="num" style="color:var(--amber);font-weight:640">61%</td><td class="num">+25 pts</td></tr><tr><td>AICPA Trust Services Criteria (2017, rev. 2022)</td><td class="num">34%</td><td class="num" style="color:var(--amber);font-weight:640">63%</td><td class="num">+29 pts</td></tr><tr><td>ISO/IEC 42001:2023 — AI Management System (Annex A)</td><td class="num">34%</td><td class="num" style="color:var(--amber);font-weight:640">66%</td><td class="num">+32 pts</td></tr><tr><td>NIST AI Risk Management Framework 1.0</td><td class="num">31%</td><td class="num" style="color:var(--amber);font-weight:640">67%</td><td class="num">+36 pts</td></tr></tbody></table></div>
+
+<h2>Full gap register</h2>
+<div class="card scroll"><table>
+<thead><tr><th>ID</th><th>Control</th><th>Status</th><th>Owner</th><th>Gap</th></tr></thead>
+<tbody><tr><td>AIG-05</td><td>AI system impact assessment on individuals and groups</td><td>not started</td><td>Privacy Counsel</td><td>No impact assessment has been performed for any system, including the two Annex III high-risk systems.</td></tr><tr><td>AIG-07</td><td>Data quality and bias testing</td><td>not started</td><td>Head of Data</td><td>No bias or representativeness testing on the underwriting scorer, which makes credit decisions about natural persons.</td></tr><tr><td>AIG-10</td><td>Transparency disclosure to affected persons</td><td>not started</td><td>VP Customer Experience</td><td>The customer support assistant does not disclose that it is an AI system. Art. 50 obligation, live now.</td></tr><tr><td>AIG-11</td><td>Accuracy and performance thresholds with pre-release validation</td><td>not started</td><td>VP Engineering</td><td>No minimum accuracy is declared for any system, so no release can be blocked for failing one.</td></tr><tr><td>AIG-12</td><td>Adversarial robustness and prompt injection testing</td><td>not started</td><td>Security Engineering</td><td>No prompt injection, jailbreak, or tool-abuse testing on any system, including the autonomous agent with ledger write access.</td></tr><tr><td>AIG-14</td><td>Post-market monitoring and serious incident reporting</td><td>not started</td><td>VP Engineering</td><td>No drift monitoring and no serious-incident reporting path to authorities.</td></tr><tr><td>AIG-20</td><td>AI system retirement and data disposition</td><td>not started</td><td>Director of IT</td><td>Two decommissioned pilot systems still have live API credentials.</td></tr><tr><td>AIG-22</td><td>Internal audit of the AI management system</td><td>not started</td><td>Director of Risk</td><td>No audit programme covering the AI management system. Required for ISO 42001 certification.</td></tr><tr><td>AIG-02</td><td>AI governance body with named accountability</td><td>planned</td><td>CISO</td><td>No decision rights, no escalation path, no quorum. Every AI risk decision currently defaults to the individual system owner.</td></tr><tr><td>AIG-04</td><td>AI risk management process across the lifecycle</td><td>planned</td><td>Director of Risk</td><td>No lifecycle risk process, no documented residual risk acceptance for any AI system.</td></tr><tr><td>AIG-01</td><td>AI system inventory and registration</td><td>partial</td><td>Security &amp; Compliance</td><td>No registration gate before deployment. Inventory is reconstructed after the fact rather than maintained at intake.</td></tr><tr><td>AIG-03</td><td>AI policy and acceptable use standard</td><td>partial</td><td>CISO</td><td>Guidance, not policy. No enforcement mechanism and no annual review cycle.</td></tr><tr><td>AIG-06</td><td>Training and input data provenance</td><td>partial</td><td>Head of Data</td><td>No lawful-basis record for data used to ground customer-facing assistants.</td></tr><tr><td>AIG-08</td><td>Technical documentation and model cards</td><td>partial</td><td>VP Engineering</td><td>Documentation is engineering-facing and would not survive a conformity assessment.</td></tr><tr><td>AIG-09</td><td>Human oversight design and operator competence</td><td>partial</td><td>VP Credit Risk</td><td>No operator training, no measurement of override rates, and no oversight at all on the fully autonomous systems.</td></tr><tr><td>AIG-13</td><td>Event logging and decision traceability</td><td>partial</td><td>Security Engineering</td><td>An individual decision cannot be reconstructed. Art. 12 requires that it can.</td></tr><tr><td>AIG-16</td><td>Model provenance and integrity verification</td><td>partial</td><td>Security Engineering</td><td>Provider model updates reach production with no review or revalidation.</td></tr><tr><td>AIG-18</td><td>Input and output filtering with data loss prevention</td><td>partial</td><td>Security Engineering</td><td>Model output is an unmonitored egress path in a customer-facing system.</td></tr><tr><td>AIG-21</td><td>AI literacy and role-specific competence</td><td>partial</td><td>Chief People Officer</td><td>Art. 4 AI literacy has been in force since February 2025 and is not met for technical roles.</td></tr></tbody></table></div>
+
+<footer>
+Framework mappings are interpretive and would be reviewed by a certification body and counsel
+before being relied on for an audit. Readiness is a self-assessment against evidence on file,
+not an audit result. Control set, mappings, classification logic, and tests are open in the
+repository.
+</footer>
+</div>

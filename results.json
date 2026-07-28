@@ -1,0 +1,488 @@
+{
+  "assessment_date": "2026-07-15",
+  "systems": [
+    {
+      "id": "SYS-001",
+      "tier": "high",
+      "rationale": "Annex III(5)(b): AI intended to evaluate creditworthiness or establish a credit score for natural persons.",
+      "obligations": [
+        "Art. 9 risk management system",
+        "Art. 10 data governance",
+        "Art. 11 technical documentation",
+        "Art. 12 record-keeping",
+        "Art. 13 transparency to deployers",
+        "Art. 14 human oversight",
+        "Art. 15 accuracy, robustness, cybersecurity",
+        "Art. 17 quality management system",
+        "Art. 43 conformity assessment before market placement"
+      ],
+      "operational_risk": 12,
+      "operational_band": "high",
+      "operational_drivers": [
+        "acts semi-autonomously",
+        "embedded in the product",
+        "processes customer pii, financial",
+        "decisions affect individuals directly"
+      ],
+      "flags": []
+    },
+    {
+      "id": "SYS-002",
+      "tier": "high",
+      "rationale": "Annex III(4)(a): AI intended for recruitment or selection, in particular to filter applications and evaluate candidates.",
+      "obligations": [
+        "Art. 9 risk management system",
+        "Art. 10 data governance",
+        "Art. 11 technical documentation",
+        "Art. 12 record-keeping",
+        "Art. 13 transparency to deployers",
+        "Art. 14 human oversight",
+        "Art. 15 accuracy, robustness, cybersecurity",
+        "Art. 17 quality management system",
+        "Art. 43 conformity assessment before market placement"
+      ],
+      "operational_risk": 10,
+      "operational_band": "moderate",
+      "operational_drivers": [
+        "processes candidate pii",
+        "decisions affect individuals directly"
+      ],
+      "flags": []
+    },
+    {
+      "id": "SYS-003",
+      "tier": "limited",
+      "rationale": "Art. 50(1): systems intended to interact directly with natural persons must disclose that the person is interacting with an AI system.",
+      "obligations": [
+        "Art. 50 transparency obligations"
+      ],
+      "operational_risk": 10,
+      "operational_band": "moderate",
+      "operational_drivers": [
+        "customer-facing",
+        "processes customer pii, financial"
+      ],
+      "flags": []
+    },
+    {
+      "id": "SYS-004",
+      "tier": "minimal",
+      "rationale": "Annex III(5)(b) expressly excludes AI systems used to detect financial fraud from the creditworthiness high-risk category. Not high-risk under the Act \u2014 but see the operational risk score, which is independent.",
+      "obligations": [],
+      "operational_risk": 20,
+      "operational_band": "critical",
+      "operational_drivers": [
+        "acts fully autonomously",
+        "embedded in the product",
+        "processes customer pii, financial",
+        "no human oversight in the loop",
+        "decisions affect individuals directly",
+        "autonomous, unsupervised, and externally reachable"
+      ],
+      "flags": [
+        "Regulatory tier is low but operational risk is critical \u2014 this system will not appear in an AI Act gap analysis and still warrants controls.",
+        "Fully autonomous with no declared human oversight."
+      ]
+    },
+    {
+      "id": "SYS-005",
+      "tier": "out_of_scope",
+      "rationale": "No EU market placement declared for this system; EU AI Act obligations do not attach. Operational risk is assessed independently.",
+      "obligations": [],
+      "operational_risk": 7,
+      "operational_band": "low",
+      "operational_drivers": [],
+      "flags": []
+    },
+    {
+      "id": "SYS-006",
+      "tier": "limited",
+      "rationale": "Art. 50(2): providers of systems generating synthetic content must mark output as artificially generated in a machine-readable format.",
+      "obligations": [
+        "Art. 50 transparency obligations"
+      ],
+      "operational_risk": 5,
+      "operational_band": "low",
+      "operational_drivers": [],
+      "flags": []
+    },
+    {
+      "id": "SYS-007",
+      "tier": "prohibited",
+      "rationale": "Art. 5(1)(f) prohibits AI used to infer emotions of natural persons in the workplace, except for medical or safety reasons.",
+      "obligations": [
+        "Cease deployment or establish a documented exemption with counsel."
+      ],
+      "operational_risk": 9,
+      "operational_band": "moderate",
+      "operational_drivers": [
+        "processes employee pii",
+        "decisions affect individuals directly"
+      ],
+      "flags": [
+        "PROHIBITED PRACTICE \u2014 requires an immediate decision, not a remediation plan."
+      ]
+    },
+    {
+      "id": "SYS-008",
+      "tier": "out_of_scope",
+      "rationale": "No EU market placement declared for this system; EU AI Act obligations do not attach. Operational risk is assessed independently.",
+      "obligations": [],
+      "operational_risk": 15,
+      "operational_band": "high",
+      "operational_drivers": [
+        "acts fully autonomously",
+        "processes financial",
+        "no human oversight in the loop"
+      ],
+      "flags": [
+        "Regulatory tier is low but operational risk is high \u2014 this system will not appear in an AI Act gap analysis and still warrants controls.",
+        "Fully autonomous with no declared human oversight."
+      ]
+    },
+    {
+      "id": "SYS-009",
+      "tier": "high",
+      "rationale": "Annex III(1)(a): remote biometric identification systems, excluding verification whose sole purpose is confirming a person is who they claim.",
+      "obligations": [
+        "Art. 9 risk management system",
+        "Art. 10 data governance",
+        "Art. 11 technical documentation",
+        "Art. 12 record-keeping",
+        "Art. 13 transparency to deployers",
+        "Art. 14 human oversight",
+        "Art. 15 accuracy, robustness, cybersecurity",
+        "Art. 17 quality management system",
+        "Art. 43 conformity assessment before market placement"
+      ],
+      "operational_risk": 15,
+      "operational_band": "high",
+      "operational_drivers": [
+        "acts semi-autonomously",
+        "embedded in the product",
+        "processes biometric, customer pii",
+        "decisions affect individuals directly"
+      ],
+      "flags": []
+    },
+    {
+      "id": "SYS-010",
+      "tier": "out_of_scope",
+      "rationale": "No EU market placement declared for this system; EU AI Act obligations do not attach. Operational risk is assessed independently.",
+      "obligations": [],
+      "operational_risk": 5,
+      "operational_band": "low",
+      "operational_drivers": [],
+      "flags": []
+    }
+  ],
+  "readiness": [
+    {
+      "framework": "NIST_AI_RMF",
+      "percent": 30.8,
+      "obligations_total": 66,
+      "controls_implemented": 3,
+      "controls_partial": 9,
+      "controls_missing": 10
+    },
+    {
+      "framework": "ISO42001",
+      "percent": 33.8,
+      "obligations_total": 53,
+      "controls_implemented": 3,
+      "controls_partial": 9,
+      "controls_missing": 10
+    },
+    {
+      "framework": "SOC2",
+      "percent": 34.3,
+      "obligations_total": 41,
+      "controls_implemented": 3,
+      "controls_partial": 9,
+      "controls_missing": 10
+    },
+    {
+      "framework": "EU_AI_ACT",
+      "percent": 36.5,
+      "obligations_total": 31,
+      "controls_implemented": 3,
+      "controls_partial": 9,
+      "controls_missing": 10
+    }
+  ],
+  "plan": [
+    "AIG-04",
+    "AIG-05",
+    "AIG-14",
+    "AIG-02",
+    "AIG-10",
+    "AIG-22"
+  ],
+  "projected_readiness": [
+    {
+      "framework": "EU_AI_ACT",
+      "percent": 61.3
+    },
+    {
+      "framework": "SOC2",
+      "percent": 63.4
+    },
+    {
+      "framework": "ISO42001",
+      "percent": 66.0
+    },
+    {
+      "framework": "NIST_AI_RMF",
+      "percent": 66.7
+    }
+  ],
+  "leverage": [
+    {
+      "control_id": "AIG-04",
+      "name": "AI risk management process across the lifecycle",
+      "frameworks_touched": 4,
+      "obligations_unlocked": 11.0,
+      "priority_score": 30.94,
+      "breakdown": {
+        "ISO42001": 3,
+        "NIST_AI_RMF": 5,
+        "EU_AI_ACT": 1,
+        "SOC2": 4
+      }
+    },
+    {
+      "control_id": "AIG-05",
+      "name": "AI system impact assessment on individuals and groups",
+      "frameworks_touched": 4,
+      "obligations_unlocked": 11.0,
+      "priority_score": 30.8,
+      "breakdown": {
+        "ISO42001": 4,
+        "NIST_AI_RMF": 5,
+        "EU_AI_ACT": 1,
+        "SOC2": 1
+      }
+    },
+    {
+      "control_id": "AIG-14",
+      "name": "Post-market monitoring and serious incident reporting",
+      "frameworks_touched": 4,
+      "obligations_unlocked": 11.0,
+      "priority_score": 30.8,
+      "breakdown": {
+        "ISO42001": 3,
+        "NIST_AI_RMF": 4,
+        "EU_AI_ACT": 2,
+        "SOC2": 2
+      }
+    },
+    {
+      "control_id": "AIG-02",
+      "name": "AI governance body with named accountability",
+      "frameworks_touched": 4,
+      "obligations_unlocked": 9.3,
+      "priority_score": 26.18,
+      "breakdown": {
+        "ISO42001": 3,
+        "NIST_AI_RMF": 4,
+        "EU_AI_ACT": 1,
+        "SOC2": 3
+      }
+    },
+    {
+      "control_id": "AIG-10",
+      "name": "Transparency disclosure to affected persons",
+      "frameworks_touched": 4,
+      "obligations_unlocked": 9.0,
+      "priority_score": 25.2,
+      "breakdown": {
+        "ISO42001": 3,
+        "NIST_AI_RMF": 3,
+        "EU_AI_ACT": 2,
+        "SOC2": 1
+      }
+    },
+    {
+      "control_id": "AIG-22",
+      "name": "Internal audit of the AI management system",
+      "frameworks_touched": 4,
+      "obligations_unlocked": 9.0,
+      "priority_score": 25.2,
+      "breakdown": {
+        "ISO42001": 2,
+        "NIST_AI_RMF": 4,
+        "EU_AI_ACT": 1,
+        "SOC2": 2
+      }
+    },
+    {
+      "control_id": "AIG-07",
+      "name": "Data quality and bias testing",
+      "frameworks_touched": 4,
+      "obligations_unlocked": 8.0,
+      "priority_score": 22.4,
+      "breakdown": {
+        "ISO42001": 2,
+        "NIST_AI_RMF": 3,
+        "EU_AI_ACT": 1,
+        "SOC2": 2
+      }
+    },
+    {
+      "control_id": "AIG-11",
+      "name": "Accuracy and performance thresholds with pre-release validation",
+      "frameworks_touched": 4,
+      "obligations_unlocked": 8.0,
+      "priority_score": 22.4,
+      "breakdown": {
+        "ISO42001": 2,
+        "NIST_AI_RMF": 3,
+        "EU_AI_ACT": 1,
+        "SOC2": 2
+      }
+    },
+    {
+      "control_id": "AIG-12",
+      "name": "Adversarial robustness and prompt injection testing",
+      "frameworks_touched": 4,
+      "obligations_unlocked": 8.0,
+      "priority_score": 22.4,
+      "breakdown": {
+        "ISO42001": 1,
+        "NIST_AI_RMF": 3,
+        "EU_AI_ACT": 2,
+        "SOC2": 2
+      }
+    },
+    {
+      "control_id": "AIG-03",
+      "name": "AI policy and acceptable use standard",
+      "frameworks_touched": 4,
+      "obligations_unlocked": 5.5,
+      "priority_score": 15.4,
+      "breakdown": {
+        "ISO42001": 5,
+        "NIST_AI_RMF": 2,
+        "EU_AI_ACT": 1,
+        "SOC2": 3
+      }
+    },
+    {
+      "control_id": "AIG-20",
+      "name": "AI system retirement and data disposition",
+      "frameworks_touched": 4,
+      "obligations_unlocked": 5.0,
+      "priority_score": 12.69,
+      "breakdown": {
+        "ISO42001": 2,
+        "NIST_AI_RMF": 1,
+        "EU_AI_ACT": 1,
+        "SOC2": 1
+      }
+    },
+    {
+      "control_id": "AIG-06",
+      "name": "Training and input data provenance",
+      "frameworks_touched": 4,
+      "obligations_unlocked": 4.5,
+      "priority_score": 12.6,
+      "breakdown": {
+        "ISO42001": 3,
+        "NIST_AI_RMF": 2,
+        "EU_AI_ACT": 2,
+        "SOC2": 2
+      }
+    },
+    {
+      "control_id": "AIG-08",
+      "name": "Technical documentation and model cards",
+      "frameworks_touched": 4,
+      "obligations_unlocked": 4.5,
+      "priority_score": 12.6,
+      "breakdown": {
+        "ISO42001": 3,
+        "NIST_AI_RMF": 3,
+        "EU_AI_ACT": 2,
+        "SOC2": 1
+      }
+    },
+    {
+      "control_id": "AIG-09",
+      "name": "Human oversight design and operator competence",
+      "frameworks_touched": 4,
+      "obligations_unlocked": 4.5,
+      "priority_score": 12.6,
+      "breakdown": {
+        "ISO42001": 2,
+        "NIST_AI_RMF": 3,
+        "EU_AI_ACT": 2,
+        "SOC2": 2
+      }
+    },
+    {
+      "control_id": "AIG-16",
+      "name": "Model provenance and integrity verification",
+      "frameworks_touched": 4,
+      "obligations_unlocked": 4.5,
+      "priority_score": 12.6,
+      "breakdown": {
+        "ISO42001": 3,
+        "NIST_AI_RMF": 3,
+        "EU_AI_ACT": 1,
+        "SOC2": 2
+      }
+    },
+    {
+      "control_id": "AIG-01",
+      "name": "AI system inventory and registration",
+      "frameworks_touched": 4,
+      "obligations_unlocked": 4.0,
+      "priority_score": 11.2,
+      "breakdown": {
+        "ISO42001": 2,
+        "NIST_AI_RMF": 3,
+        "EU_AI_ACT": 2,
+        "SOC2": 1
+      }
+    },
+    {
+      "control_id": "AIG-18",
+      "name": "Input and output filtering with data loss prevention",
+      "frameworks_touched": 4,
+      "obligations_unlocked": 4.0,
+      "priority_score": 11.2,
+      "breakdown": {
+        "ISO42001": 2,
+        "NIST_AI_RMF": 3,
+        "EU_AI_ACT": 1,
+        "SOC2": 2
+      }
+    },
+    {
+      "control_id": "AIG-13",
+      "name": "Event logging and decision traceability",
+      "frameworks_touched": 4,
+      "obligations_unlocked": 3.5,
+      "priority_score": 9.8,
+      "breakdown": {
+        "ISO42001": 1,
+        "NIST_AI_RMF": 2,
+        "EU_AI_ACT": 2,
+        "SOC2": 2
+      }
+    },
+    {
+      "control_id": "AIG-21",
+      "name": "AI literacy and role-specific competence",
+      "frameworks_touched": 4,
+      "obligations_unlocked": 3.0,
+      "priority_score": 8.4,
+      "breakdown": {
+        "ISO42001": 1,
+        "NIST_AI_RMF": 3,
+        "EU_AI_ACT": 1,
+        "SOC2": 1
+      }
+    }
+  ]
+}

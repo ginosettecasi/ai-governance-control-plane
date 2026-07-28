@@ -1,0 +1,301 @@
+{
+  "meta": {
+    "control_set": "Unified AI Governance Control Set",
+    "version": "1.0",
+    "frameworks": {
+      "ISO42001": "ISO/IEC 42001:2023 — AI Management System (Annex A)",
+      "NIST_AI_RMF": "NIST AI Risk Management Framework 1.0",
+      "EU_AI_ACT": "Regulation (EU) 2024/1689 — Artificial Intelligence Act",
+      "SOC2": "AICPA Trust Services Criteria (2017, rev. 2022)"
+    },
+    "notes": "One control, many obligations. The mappings are the asset here: they let a single piece of evidence satisfy several frameworks at once, which is the difference between running one AI governance program and running four compliance projects in parallel. Mappings are interpretive — a real program would have them reviewed by its auditor and its counsel."
+  },
+  "controls": [
+    {
+      "id": "AIG-01",
+      "name": "AI system inventory and registration",
+      "domain": "Govern",
+      "objective": "Every AI system in use is registered before deployment, with owner, purpose, data classes, model provenance, and autonomy level recorded.",
+      "applies_to_tiers": ["prohibited", "high", "limited", "minimal"],
+      "mappings": {
+        "ISO42001": ["A.4.2", "A.6.2.2"],
+        "NIST_AI_RMF": ["GOVERN 1.6", "MAP 1.1", "MAP 2.1"],
+        "EU_AI_ACT": ["Art. 16", "Art. 26"],
+        "SOC2": ["CC3.2"]
+      }
+    },
+    {
+      "id": "AIG-02",
+      "name": "AI governance body with named accountability",
+      "domain": "Govern",
+      "objective": "A cross-functional governance body — security, legal, privacy, data science, and the business — with a documented charter, decision rights, and an escalation path to the executive team.",
+      "applies_to_tiers": ["prohibited", "high", "limited", "minimal"],
+      "mappings": {
+        "ISO42001": ["A.3.2", "A.3.3", "A.2.2"],
+        "NIST_AI_RMF": ["GOVERN 1.1", "GOVERN 2.1", "GOVERN 2.2", "GOVERN 3.1"],
+        "EU_AI_ACT": ["Art. 17"],
+        "SOC2": ["CC1.2", "CC1.3", "CC1.5"]
+      }
+    },
+    {
+      "id": "AIG-03",
+      "name": "AI policy and acceptable use standard",
+      "domain": "Govern",
+      "objective": "Board-approved policy defining permitted and prohibited AI uses, reviewed at least annually and communicated to all staff.",
+      "applies_to_tiers": ["prohibited", "high", "limited", "minimal"],
+      "mappings": {
+        "ISO42001": ["A.2.2", "A.2.3", "A.2.4", "A.9.2", "A.9.4"],
+        "NIST_AI_RMF": ["GOVERN 1.2", "GOVERN 1.4"],
+        "EU_AI_ACT": ["Art. 17"],
+        "SOC2": ["CC1.1", "CC2.2", "CC5.3"]
+      }
+    },
+    {
+      "id": "AIG-04",
+      "name": "AI risk management process across the lifecycle",
+      "domain": "Govern",
+      "objective": "A documented, iterative risk management process applied from design through decommissioning, with residual risk formally accepted by a named owner.",
+      "applies_to_tiers": ["prohibited", "high", "limited"],
+      "mappings": {
+        "ISO42001": ["A.5.2", "A.6.1.2", "A.6.1.3"],
+        "NIST_AI_RMF": ["GOVERN 1.3", "MAP 1.5", "MANAGE 1.1", "MANAGE 1.2", "MANAGE 2.1"],
+        "EU_AI_ACT": ["Art. 9"],
+        "SOC2": ["CC3.1", "CC3.2", "CC3.4", "CC9.1"]
+      }
+    },
+    {
+      "id": "AIG-05",
+      "name": "AI system impact assessment on individuals and groups",
+      "domain": "Govern",
+      "objective": "Documented assessment of effects on individuals, groups, and society before deployment — the fundamental rights impact assessment where the Act requires one.",
+      "applies_to_tiers": ["prohibited", "high"],
+      "mappings": {
+        "ISO42001": ["A.5.2", "A.5.3", "A.5.4", "A.5.5"],
+        "NIST_AI_RMF": ["MAP 1.1", "MAP 3.1", "MAP 5.1", "MAP 5.2", "MEASURE 2.11"],
+        "EU_AI_ACT": ["Art. 27"],
+        "SOC2": ["CC3.2"]
+      }
+    },
+    {
+      "id": "AIG-06",
+      "name": "Training and input data provenance",
+      "domain": "Data",
+      "objective": "Documented origin, licence, and lawful basis for every dataset used to train, fine-tune, or ground a model, including retrieval corpora.",
+      "applies_to_tiers": ["prohibited", "high", "limited"],
+      "mappings": {
+        "ISO42001": ["A.7.2", "A.7.3", "A.7.5"],
+        "NIST_AI_RMF": ["MAP 2.3", "MEASURE 2.2"],
+        "EU_AI_ACT": ["Art. 10", "Art. 53"],
+        "SOC2": ["CC3.2", "PI1.1"]
+      }
+    },
+    {
+      "id": "AIG-07",
+      "name": "Data quality and bias testing",
+      "domain": "Data",
+      "objective": "Datasets tested for relevance, representativeness, and bias, with results documented and remediation tracked before release.",
+      "applies_to_tiers": ["prohibited", "high"],
+      "mappings": {
+        "ISO42001": ["A.7.4", "A.7.6"],
+        "NIST_AI_RMF": ["MEASURE 2.1", "MEASURE 2.11", "MANAGE 2.2"],
+        "EU_AI_ACT": ["Art. 10"],
+        "SOC2": ["PI1.1", "PI1.2"]
+      }
+    },
+    {
+      "id": "AIG-08",
+      "name": "Technical documentation and model cards",
+      "domain": "Lifecycle",
+      "objective": "Maintained technical documentation covering intended purpose, architecture, training data summary, performance, limitations, and known failure modes.",
+      "applies_to_tiers": ["prohibited", "high", "limited"],
+      "mappings": {
+        "ISO42001": ["A.6.2.3", "A.6.2.7", "A.8.2"],
+        "NIST_AI_RMF": ["MAP 2.2", "MEASURE 1.1", "MEASURE 2.8"],
+        "EU_AI_ACT": ["Art. 11", "Art. 53"],
+        "SOC2": ["CC2.1"]
+      }
+    },
+    {
+      "id": "AIG-09",
+      "name": "Human oversight design and operator competence",
+      "domain": "Lifecycle",
+      "objective": "Oversight measures designed into the system so a competent human can interpret output, override it, and halt the system — with operators trained to do so.",
+      "applies_to_tiers": ["prohibited", "high"],
+      "mappings": {
+        "ISO42001": ["A.9.2", "A.4.6"],
+        "NIST_AI_RMF": ["GOVERN 3.2", "MEASURE 2.8", "MANAGE 4.1"],
+        "EU_AI_ACT": ["Art. 14", "Art. 26"],
+        "SOC2": ["CC1.4", "CC5.2"]
+      }
+    },
+    {
+      "id": "AIG-10",
+      "name": "Transparency disclosure to affected persons",
+      "domain": "Transparency",
+      "objective": "People are told when they are interacting with an AI system, when content is AI-generated, and how a decision affecting them was reached.",
+      "applies_to_tiers": ["prohibited", "high", "limited"],
+      "mappings": {
+        "ISO42001": ["A.8.2", "A.8.5", "A.10.4"],
+        "NIST_AI_RMF": ["GOVERN 4.2", "MAP 5.2", "MEASURE 2.9"],
+        "EU_AI_ACT": ["Art. 13", "Art. 50"],
+        "SOC2": ["CC2.3"]
+      }
+    },
+    {
+      "id": "AIG-11",
+      "name": "Accuracy and performance thresholds with pre-release validation",
+      "domain": "Lifecycle",
+      "objective": "Declared accuracy metrics and minimum thresholds, validated before release and re-validated on every material model change.",
+      "applies_to_tiers": ["prohibited", "high"],
+      "mappings": {
+        "ISO42001": ["A.6.2.4", "A.6.2.5"],
+        "NIST_AI_RMF": ["MEASURE 2.3", "MEASURE 2.5", "MEASURE 4.2"],
+        "EU_AI_ACT": ["Art. 15"],
+        "SOC2": ["CC8.1", "PI1.2"]
+      }
+    },
+    {
+      "id": "AIG-12",
+      "name": "Adversarial robustness and prompt injection testing",
+      "domain": "Security",
+      "objective": "Red-team testing against prompt injection, jailbreaks, training-data poisoning, model extraction, and tool-abuse in agentic workflows, on a defined cadence.",
+      "applies_to_tiers": ["prohibited", "high", "limited"],
+      "mappings": {
+        "ISO42001": ["A.6.2.4"],
+        "NIST_AI_RMF": ["MEASURE 2.6", "MEASURE 2.7", "MANAGE 2.3"],
+        "EU_AI_ACT": ["Art. 15", "Art. 55"],
+        "SOC2": ["CC4.1", "CC7.1"]
+      }
+    },
+    {
+      "id": "AIG-13",
+      "name": "Event logging and decision traceability",
+      "domain": "Security",
+      "objective": "Automatically generated logs of inputs, outputs, model version, and tool invocations, retained long enough to reconstruct any individual decision.",
+      "applies_to_tiers": ["prohibited", "high", "limited"],
+      "mappings": {
+        "ISO42001": ["A.6.2.8"],
+        "NIST_AI_RMF": ["MEASURE 1.1", "MANAGE 4.1"],
+        "EU_AI_ACT": ["Art. 12", "Art. 19"],
+        "SOC2": ["CC7.2", "CC7.3"]
+      }
+    },
+    {
+      "id": "AIG-14",
+      "name": "Post-market monitoring and serious incident reporting",
+      "domain": "Operate",
+      "objective": "Continuous monitoring of live performance and drift, with a defined path and clock for reporting serious incidents to authorities and affected parties.",
+      "applies_to_tiers": ["prohibited", "high"],
+      "mappings": {
+        "ISO42001": ["A.6.2.6", "A.8.3", "A.8.4"],
+        "NIST_AI_RMF": ["MEASURE 3.1", "MEASURE 4.1", "MANAGE 4.1", "MANAGE 4.3"],
+        "EU_AI_ACT": ["Art. 72", "Art. 73"],
+        "SOC2": ["CC7.4", "CC7.5"]
+      }
+    },
+    {
+      "id": "AIG-15",
+      "name": "Third-party model and AI vendor due diligence",
+      "domain": "Supply chain",
+      "objective": "Security, privacy, and governance assessment of every external model provider and AI-enabled vendor, with contractual terms on data use, retention, and model training.",
+      "applies_to_tiers": ["prohibited", "high", "limited", "minimal"],
+      "mappings": {
+        "ISO42001": ["A.10.2", "A.10.3"],
+        "NIST_AI_RMF": ["GOVERN 6.1", "GOVERN 6.2", "MAP 4.1"],
+        "EU_AI_ACT": ["Art. 25", "Art. 53"],
+        "SOC2": ["CC9.2"]
+      }
+    },
+    {
+      "id": "AIG-16",
+      "name": "Model provenance and integrity verification",
+      "domain": "Supply chain",
+      "objective": "Model weights and artifacts are pinned, checksum-verified, and traceable to a known source before they run in a production path.",
+      "applies_to_tiers": ["prohibited", "high", "limited"],
+      "mappings": {
+        "ISO42001": ["A.4.4", "A.4.5", "A.10.3"],
+        "NIST_AI_RMF": ["MAP 4.1", "MANAGE 3.1", "MANAGE 3.2"],
+        "EU_AI_ACT": ["Art. 15"],
+        "SOC2": ["CC6.8", "CC8.1"]
+      }
+    },
+    {
+      "id": "AIG-17",
+      "name": "Access control and tenant isolation for AI systems",
+      "domain": "Security",
+      "objective": "Least-privilege access to models, prompts, and retrieval corpora, with hard tenant boundaries enforced on any retrieval path in a multi-tenant product.",
+      "applies_to_tiers": ["prohibited", "high", "limited", "minimal"],
+      "mappings": {
+        "ISO42001": ["A.4.5", "A.7.2"],
+        "NIST_AI_RMF": ["MANAGE 2.2", "MEASURE 2.7"],
+        "EU_AI_ACT": ["Art. 15"],
+        "SOC2": ["CC6.1", "CC6.3", "CC6.6"]
+      }
+    },
+    {
+      "id": "AIG-18",
+      "name": "Input and output filtering with data loss prevention",
+      "domain": "Security",
+      "objective": "Sensitive data is blocked from leaving via model output, and untrusted input is treated as untrusted throughout the pipeline.",
+      "applies_to_tiers": ["prohibited", "high", "limited"],
+      "mappings": {
+        "ISO42001": ["A.7.6", "A.9.2"],
+        "NIST_AI_RMF": ["MEASURE 2.6", "MANAGE 2.2", "MANAGE 4.2"],
+        "EU_AI_ACT": ["Art. 15"],
+        "SOC2": ["CC6.6", "CC6.7"]
+      }
+    },
+    {
+      "id": "AIG-19",
+      "name": "Change management and model version control",
+      "domain": "Lifecycle",
+      "objective": "Model, prompt, and retrieval-corpus changes are versioned, reviewed, and approved through the same change control as production code.",
+      "applies_to_tiers": ["prohibited", "high", "limited"],
+      "mappings": {
+        "ISO42001": ["A.6.2.5", "A.6.2.6"],
+        "NIST_AI_RMF": ["MANAGE 2.4", "MEASURE 2.5"],
+        "EU_AI_ACT": ["Art. 43"],
+        "SOC2": ["CC8.1"]
+      }
+    },
+    {
+      "id": "AIG-20",
+      "name": "AI system retirement and data disposition",
+      "domain": "Lifecycle",
+      "objective": "Defined decommissioning path covering model removal, retention of records required for audit, and disposal of derived data.",
+      "applies_to_tiers": ["high", "limited"],
+      "mappings": {
+        "ISO42001": ["A.6.2.6", "A.7.2"],
+        "NIST_AI_RMF": ["MANAGE 2.4"],
+        "EU_AI_ACT": ["Art. 12"],
+        "SOC2": ["CC6.5"]
+      }
+    },
+    {
+      "id": "AIG-21",
+      "name": "AI literacy and role-specific competence",
+      "domain": "Govern",
+      "objective": "Staff who build, operate, or rely on AI systems are trained to a level matched to their role — an explicit obligation under the Act since February 2025.",
+      "applies_to_tiers": ["prohibited", "high", "limited", "minimal"],
+      "mappings": {
+        "ISO42001": ["A.4.6"],
+        "NIST_AI_RMF": ["GOVERN 2.2", "GOVERN 3.2", "GOVERN 4.1"],
+        "EU_AI_ACT": ["Art. 4"],
+        "SOC2": ["CC1.4"]
+      }
+    },
+    {
+      "id": "AIG-22",
+      "name": "Internal audit of the AI management system",
+      "domain": "Assurance",
+      "objective": "Planned internal audits of the AIMS against its own policy and the standard, with findings tracked to closure and reported to management.",
+      "applies_to_tiers": ["prohibited", "high", "limited"],
+      "mappings": {
+        "ISO42001": ["A.2.4", "A.6.2.4"],
+        "NIST_AI_RMF": ["GOVERN 1.5", "GOVERN 4.3", "MEASURE 3.2", "MEASURE 4.3"],
+        "EU_AI_ACT": ["Art. 17"],
+        "SOC2": ["CC4.1", "CC4.2"]
+      }
+    }
+  ]
+}

@@ -1,0 +1,169 @@
+{
+  "assessment": {
+    "date": "2026-07-15",
+    "assessor": "Security & Compliance",
+    "scale": {
+      "implemented": 1.0,
+      "partial": 0.5,
+      "planned": 0.15,
+      "not_started": 0.0
+    },
+    "notes": "Status reflects a company that is mature at classic information security and immature at AI-specific governance — which is the ordinary starting position, not a failing one. The pattern is the finding: everything inherited from the existing ISMS is green, and everything unique to AI is not."
+  },
+  "controls": {
+    "AIG-01": {
+      "status": "partial",
+      "owner": "Security & Compliance",
+      "evidence": "Spreadsheet inventory maintained manually; three systems discovered during this assessment were not on it.",
+      "last_reviewed": "2026-06-30",
+      "gap": "No registration gate before deployment. Inventory is reconstructed after the fact rather than maintained at intake."
+    },
+    "AIG-02": {
+      "status": "planned",
+      "owner": "CISO",
+      "evidence": "Charter drafted, membership proposed, not yet ratified by the executive team.",
+      "last_reviewed": "2026-07-01",
+      "gap": "No decision rights, no escalation path, no quorum. Every AI risk decision currently defaults to the individual system owner."
+    },
+    "AIG-03": {
+      "status": "partial",
+      "owner": "CISO",
+      "evidence": "Acceptable-use guidance published on the intranet; not board-approved and not covered in onboarding.",
+      "last_reviewed": "2026-03-12",
+      "gap": "Guidance, not policy. No enforcement mechanism and no annual review cycle."
+    },
+    "AIG-04": {
+      "status": "planned",
+      "owner": "Director of Risk",
+      "evidence": "Existing enterprise risk methodology does not yet address AI-specific failure modes.",
+      "last_reviewed": "2026-05-20",
+      "gap": "No lifecycle risk process, no documented residual risk acceptance for any AI system."
+    },
+    "AIG-05": {
+      "status": "not_started",
+      "owner": "Privacy Counsel",
+      "evidence": "None.",
+      "last_reviewed": null,
+      "gap": "No impact assessment has been performed for any system, including the two Annex III high-risk systems."
+    },
+    "AIG-06": {
+      "status": "partial",
+      "owner": "Head of Data",
+      "evidence": "Provenance documented for the two in-house trained models; retrieval corpora for assistants are undocumented.",
+      "last_reviewed": "2026-06-10",
+      "gap": "No lawful-basis record for data used to ground customer-facing assistants."
+    },
+    "AIG-07": {
+      "status": "not_started",
+      "owner": "Head of Data",
+      "evidence": "None.",
+      "last_reviewed": null,
+      "gap": "No bias or representativeness testing on the underwriting scorer, which makes credit decisions about natural persons."
+    },
+    "AIG-08": {
+      "status": "partial",
+      "owner": "VP Engineering",
+      "evidence": "Internal design docs exist for in-house models; nothing in the Art. 11 Annex IV format.",
+      "last_reviewed": "2026-04-22",
+      "gap": "Documentation is engineering-facing and would not survive a conformity assessment."
+    },
+    "AIG-09": {
+      "status": "partial",
+      "owner": "VP Credit Risk",
+      "evidence": "Underwriting analysts can override scorer output; the override path is not documented or measured.",
+      "last_reviewed": "2026-05-05",
+      "gap": "No operator training, no measurement of override rates, and no oversight at all on the fully autonomous systems."
+    },
+    "AIG-10": {
+      "status": "not_started",
+      "owner": "VP Customer Experience",
+      "evidence": "None.",
+      "last_reviewed": null,
+      "gap": "The customer support assistant does not disclose that it is an AI system. Art. 50 obligation, live now."
+    },
+    "AIG-11": {
+      "status": "not_started",
+      "owner": "VP Engineering",
+      "evidence": "Model performance tracked on internal dashboards; no declared thresholds, no release gate.",
+      "last_reviewed": null,
+      "gap": "No minimum accuracy is declared for any system, so no release can be blocked for failing one."
+    },
+    "AIG-12": {
+      "status": "not_started",
+      "owner": "Security Engineering",
+      "evidence": "None. Annual application pentest scope explicitly excludes model behaviour.",
+      "last_reviewed": null,
+      "gap": "No prompt injection, jailbreak, or tool-abuse testing on any system, including the autonomous agent with ledger write access."
+    },
+    "AIG-13": {
+      "status": "partial",
+      "owner": "Security Engineering",
+      "evidence": "API-level request logs retained 90 days; model version and tool invocations not captured.",
+      "last_reviewed": "2026-06-18",
+      "gap": "An individual decision cannot be reconstructed. Art. 12 requires that it can."
+    },
+    "AIG-14": {
+      "status": "not_started",
+      "owner": "VP Engineering",
+      "evidence": "None.",
+      "last_reviewed": null,
+      "gap": "No drift monitoring and no serious-incident reporting path to authorities."
+    },
+    "AIG-15": {
+      "status": "implemented",
+      "owner": "Security & Compliance",
+      "evidence": "TPRM program covers all AI vendors; DPAs include model-training prohibition on customer data.",
+      "last_reviewed": "2026-07-08",
+      "gap": null
+    },
+    "AIG-16": {
+      "status": "partial",
+      "owner": "Security Engineering",
+      "evidence": "Self-hosted model weights are checksum-pinned; third-party API model versions float.",
+      "last_reviewed": "2026-06-18",
+      "gap": "Provider model updates reach production with no review or revalidation."
+    },
+    "AIG-17": {
+      "status": "implemented",
+      "owner": "Security Engineering",
+      "evidence": "Tenant isolation enforced at the retrieval layer, verified in the SOC 2 Type II.",
+      "last_reviewed": "2026-07-08",
+      "gap": null
+    },
+    "AIG-18": {
+      "status": "partial",
+      "owner": "Security Engineering",
+      "evidence": "Egress DLP on email and file sharing; no inspection of model output.",
+      "last_reviewed": "2026-06-18",
+      "gap": "Model output is an unmonitored egress path in a customer-facing system."
+    },
+    "AIG-19": {
+      "status": "implemented",
+      "owner": "VP Engineering",
+      "evidence": "Prompts and model configuration are in version control and follow standard change management.",
+      "last_reviewed": "2026-07-08",
+      "gap": null
+    },
+    "AIG-20": {
+      "status": "not_started",
+      "owner": "Director of IT",
+      "evidence": "None.",
+      "last_reviewed": null,
+      "gap": "Two decommissioned pilot systems still have live API credentials."
+    },
+    "AIG-21": {
+      "status": "partial",
+      "owner": "Chief People Officer",
+      "evidence": "General security awareness training includes one AI module; no role-specific competence for builders or operators.",
+      "last_reviewed": "2026-02-14",
+      "gap": "Art. 4 AI literacy has been in force since February 2025 and is not met for technical roles."
+    },
+    "AIG-22": {
+      "status": "not_started",
+      "owner": "Director of Risk",
+      "evidence": "None. Internal audit covers the ISMS only.",
+      "last_reviewed": null,
+      "gap": "No audit programme covering the AI management system. Required for ISO 42001 certification."
+    }
+  }
+}
